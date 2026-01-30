@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheVidCooker - Where Every Frame Gets Flavour</title>
+    <meta name="description"
+        content="Professional video production agency specializing in editing, motion graphics, and content creation">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Animated Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #1a1a2e, #16213e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Hero Text Animation */
+        .text-animate {
+            animation: textFadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes textFadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .text-animate:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .text-animate:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .text-animate:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .text-animate:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-element {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Glow Effect */
+        .glow-cyan {
+            box-shadow: 0 0 30px rgba(69, 198, 198, 0.3), 0 0 60px rgba(69, 198, 198, 0.1);
+        }
+
+        .glow-orange {
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.3), 0 0 60px rgba(255, 140, 0, 0.1);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Service Card Hover */
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(69, 198, 198, 0.2);
+        }
+
+        /* Button Gradient */
+        .btn-primary {
+            background: linear-gradient(135deg, #45C6C6, #ff8c00);
+            color: #0f172a;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(69, 198, 198, 0.3);
+        }
+
+        /* Animated Underline */
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #45C6C6, #ff8c00);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Rotating Text Effect */
+        .rotate-text {
+            animation: rotate 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            33% {
+                opacity: 0;
+            }
+
+            66% {
+                opacity: 0;
+            }
+        }
+
+        .rotate-text:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .rotate-text:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animated Counter */
+        .counter {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #45C6C6, #ff8c00, #a855f7);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        /* Team Member Card */
+        .team-member {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .team-member:hover::before {
+            left: 100%;
+        }
+
+        /* Navbar Sticky */
+        .navbar-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .portfolio-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 140, 0, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-gray-100">
+    <!-- Navigation Bar -->
+
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div
+                class="absolute top-20 left-10 w-72 h-72 bg-cyan-500 rounded-full filter blur-3xl opacity-20 float-element">
+            </div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-orange-500 rounded-full filter blur-3xl opacity-20 float-element"
+                style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl opacity-10 float-element"
+                style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="space-y-6 mb-10">
+                <h1 class="text-animate text-5xl sm:text-6xl lg:text-7xl font-bold">
+                    Where Every Frame
+                </h1>
+                <h2
+                    class="text-animate text-5xl sm:text-6xl lg:text-7xl bg-gradient-to-r from-teal-400 via-orange-400 to-pink-400 bg-clip-text text-transparent">
+                    Gets Flavour
+                </h2>
+                <div class="text-animate h-20 flex items-center justify-center">
+                    <span class="text-2xl sm:text-3xl text-teal-400 font-semibold">
+                        <span class="rotate-text">🚀 HOOK!</span>
+                        <span class="rotate-text">⚡ HOLD!</span>
+                        <span class="rotate-text">🔥 HYPE!</span>
+                    </span>
+                </div>
+            </div>
+
+            <p class="text-animate text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Professional video production, motion graphics, and creative content creation that transforms your ideas
+                into cinematic stories.
+            </p>
+
+            <div class="text-animate flex gap-4 justify-center mt-10 flex-wrap">
+                <button class="btn-primary px-8 py-3 rounded-lg font-semibold">
+                    Start Your Project
+                </button>
+                <a href="contact/"
+                    class="px-8 py-3 rounded-lg border-2 border-teal-500 text-teal-400 hover:bg-teal-500/10 transition">
+                    Get In Touch
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="text-animate absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Our Services</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Comprehensive video production solutions tailored to elevate your content
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Card 1 -->
+                <div class="service-card glass rounded-2xl p-8 scroll-reveal">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">🎬</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Long-Form Video</h3>
+                    <p class="text-gray-400 mb-4">Professional editing for documentaries, podcasts, and extended content
+                        with cinematic color grading and effects.</p>
+                    <a href="services/" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-2">
+                        Learn More →
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card glass rounded-2xl p-8 scroll-reveal">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">⚡</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Short-Form Content</h3>
+                    <p class="text-gray-400 mb-4">Viral-ready videos optimized for TikTok, Reels, and Shorts with
+                        trending effects and fast-paced editing.</p>
+                    <a href="services/" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-2">
+                        Learn More →
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card glass rounded-2xl p-8 scroll-reveal">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">✨</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Motion Graphics</h3>
+                    <p class="text-gray-400 mb-4">Stunning animations and graphics that bring your ideas to life with
+                        professional effects and transitions.</p>
+                    <a href="services/" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-2">
+                        Learn More →
+                    </a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="service-card glass rounded-2xl p-8 scroll-reveal">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">🎨</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Thumbnails & Design</h3>
+                    <p class="text-gray-400 mb-4">Eye-catching custom thumbnails and graphics designed to maximize
+                        click-through rates and engagement.</p>
+                    <a href="services/" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-2">
+                        Learn More →
+                    </a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="service-card glass rounded-2xl p-8 scroll-reveal">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">🎙️</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Voice & Audio</h3>
+                    <p class="text-gray-400 mb-4">Professional voice-over, audio mixing, and sound design for immersive
+                        audio-visual experiences.</p>
+                    <a href="services/" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-2">
+                        Learn More →
+                    </a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="service-card glass rounded-2xl p-8 scroll-reveal">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-purple-500 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">💻</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Web Development</h3>
+                    <p class="text-gray-400 mb-4">Custom web solutions to showcase your portfolio and connect with your
+                        audience effectively.</p>
+                    <a href="services/" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-2">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="counter mb-4">450+</div>
+                    <p class="text-gray-400 text-lg">Videos Edited</p>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="counter mb-4">65+</div>
+                    <p class="text-gray-400 text-lg">Happy Clients</p>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="counter mb-4">4+</div>
+                    <p class="text-gray-400 text-lg">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Recent Works</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Showcase of our latest projects and creative collaborations
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Portfolio Item 1 -->
+                <div class="portfolio-item glass rounded-2xl overflow-hidden group scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=500&h=300&fit=crop"
+                        alt="Video Production"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition">
+                        <div>
+                            <h3 class="text-xl font-bold">Brand Campaign</h3>
+                            <p class="text-gray-300">Professional commercial</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="portfolio-item glass rounded-2xl overflow-hidden group scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=500&h=300&fit=crop"
+                        alt="Video Production"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition">
+                        <div>
+                            <h3 class="text-xl font-bold">Music Video</h3>
+                            <p class="text-gray-300">Cinematic production</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="portfolio-item glass rounded-2xl overflow-hidden group scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500&h=300&fit=crop"
+                        alt="Video Production"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition">
+                        <div>
+                            <h3 class="text-xl font-bold">Podcast Series</h3>
+                            <p class="text-gray-300">Long-form content</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="portfolio-item glass rounded-2xl overflow-hidden group scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=500&h=300&fit=crop"
+                        alt="Video Production"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition">
+                        <div>
+                            <h3 class="text-xl font-bold">Social Content</h3>
+                            <p class="text-gray-300">Short-form videos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="portfolio-item glass rounded-2xl overflow-hidden group scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1487407159351-56f4782e6e81?w=500&h=300&fit=crop"
+                        alt="Video Production"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition">
+                        <div>
+                            <h3 class="text-xl font-bold">Product Demo</h3>
+                            <p class="text-gray-300">Motion graphics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="portfolio-item glass rounded-2xl overflow-hidden group scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1434259841415-64c8b46d994f?w=500&h=300&fit=crop"
+                        alt="Video Production"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition">
+                        <div>
+                            <h3 class="text-xl font-bold">Promo Video</h3>
+                            <p class="text-gray-300">Event coverage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Our Creative Team</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Talented creators working together to bring your vision to life
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Team Member 1 -->
+                <div class="team-member glass rounded-2xl overflow-hidden scroll-reveal group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop"
+                        alt="Team Member"
+                        class="w-full aspect-square object-cover group-hover:scale-110 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold">Team Lead</h3>
+                        <p class="text-cyan-400 text-sm">Video Editor</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-member glass rounded-2xl overflow-hidden scroll-reveal group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop"
+                        alt="Team Member"
+                        class="w-full aspect-square object-cover group-hover:scale-110 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold">Creative Designer</h3>
+                        <p class="text-orange-400 text-sm">Motion Graphics</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-member glass rounded-2xl overflow-hidden scroll-reveal group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop"
+                        alt="Team Member"
+                        class="w-full aspect-square object-cover group-hover:scale-110 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold">Sound Engineer</h3>
+                        <p class="text-purple-400 text-sm">Audio Specialist</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="team-member glass rounded-2xl overflow-hidden scroll-reveal group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1507009348571-f84dcb4ab8e2?w=300&h=300&fit=crop"
+                        alt="Team Member"
+                        class="w-full aspect-square object-cover group-hover:scale-110 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold">Content Strategist</h3>
+                        <p class="text-pink-400 text-sm">Producer</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 5 -->
+                <div class="team-member glass rounded-2xl overflow-hidden scroll-reveal group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop"
+                        alt="Team Member"
+                        class="w-full aspect-square object-cover group-hover:scale-110 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold">Colorist</h3>
+                        <p class="text-cyan-400 text-sm">Post-Production</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 6 -->
+                <div class="team-member glass rounded-2xl overflow-hidden scroll-reveal group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop"
+                        alt="Team Member"
+                        class="w-full aspect-square object-cover group-hover:scale-110 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold">VFX Specialist</h3>
+                        <p class="text-orange-400 text-sm">Effects Artist</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 7 -->
+                <div class="team-member glass rounded-2xl overflow-hidden scroll-reveal group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop"
+                        alt="Team Member"
+                        class="w-full aspect-square object-cover group-hover:scale-110 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold">Animator</h3>
+                        <p class="text-purple-400 text-sm">3D & 2D</p>
+                    </div>
+                </div>
+
+                <!-- Team Member 8 -->
+                <div class="team-member glass rounded-2xl overflow-hidden scroll-reveal group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop"
+                        alt="Team Member"
+                        class="w-full aspect-square object-cover group-hover:scale-110 transition duration-300">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold">Web Developer</h3>
+                        <p class="text-pink-400 text-sm">Frontend Expert</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">How We Work</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Our streamlined process ensures quality and efficiency at every step
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="glass rounded-2xl p-8 scroll-reveal relative">
+                    <div
+                        class="absolute -top-6 left-8 w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-full flex items-center justify-center text-lg font-bold">
+                        1</div>
+                    <h3 class="text-2xl font-bold mb-4 mt-4">Upload & Brief</h3>
+                    <p class="text-gray-400">Share your raw footage, files, and project requirements with our team.
+                        We'll review everything and discuss your vision in detail.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass rounded-2xl p-8 scroll-reveal relative">
+                    <div
+                        class="absolute -top-6 left-8 w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center text-lg font-bold">
+                        2</div>
+                    <h3 class="text-2xl font-bold mb-4 mt-4">Create & Deliver</h3>
+                    <p class="text-gray-400">Our expert team edits, designs, and creates stunning content using
+                        industry-standard tools and techniques.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass rounded-2xl p-8 scroll-reveal relative">
+                    <div
+                        class="absolute -top-6 left-8 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-lg font-bold">
+                        3</div>
+                    <h3 class="text-2xl font-bold mb-4 mt-4">Revise & Perfect</h3>
+                    <p class="text-gray-400">You'll receive drafts for review. We'll make revisions based on your
+                        feedback until you're 100% satisfied.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Access Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-5xl font-bold mb-4">Our Access</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Premium tools and resources we use to elevate your
+                    content</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- AI Tools & Stock -->
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🤖</div>
+                    <h3 class="text-sm font-bold mb-1">Veo 3</h3>
+                    <p class="text-xs text-gray-400">AI Video</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">✨</div>
+                    <h3 class="text-sm font-bold mb-1">Sora 2</h3>
+                    <p class="text-xs text-gray-400">AI Video</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🎨</div>
+                    <h3 class="text-sm font-bold mb-1">Canva</h3>
+                    <p class="text-xs text-gray-400">Design Tool</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">📚</div>
+                    <h3 class="text-sm font-bold mb-1">Envato Elements</h3>
+                    <p class="text-xs text-gray-400">Stock Library</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🎬</div>
+                    <h3 class="text-sm font-bold mb-1">Vecteezy</h3>
+                    <p class="text-xs text-gray-400">Vectors & Stock</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🎙️</div>
+                    <h3 class="text-sm font-bold mb-1">Adobe Podcast</h3>
+                    <p class="text-xs text-gray-400">Audio Tool</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🔊</div>
+                    <h3 class="text-sm font-bold mb-1">Meta Sound</h3>
+                    <p class="text-xs text-gray-400">Audio Library</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🎵</div>
+                    <h3 class="text-sm font-bold mb-1">Mixkit</h3>
+                    <p class="text-xs text-gray-400">Music & SFX</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🌅</div>
+                    <h3 class="text-sm font-bold mb-1">Pixabay</h3>
+                    <p class="text-xs text-gray-400">Stock Media</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🎞️</div>
+                    <h3 class="text-sm font-bold mb-1">Artgrid</h3>
+                    <p class="text-xs text-gray-400">Stock Footage</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🎨</div>
+                    <h3 class="text-sm font-bold mb-1">Color Hunt</h3>
+                    <p class="text-xs text-gray-400">Color Palettes</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">✨</div>
+                    <h3 class="text-sm font-bold mb-1">TextureLabs</h3>
+                    <p class="text-xs text-gray-400">Textures</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">📸</div>
+                    <h3 class="text-sm font-bold mb-1">Pexels</h3>
+                    <p class="text-xs text-gray-400">Stock Photos</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🏆</div>
+                    <h3 class="text-sm font-bold mb-1">Shutterstock</h3>
+                    <p class="text-xs text-gray-400">Premium Stock</p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 text-center scroll-reveal hover:border-cyan-400/50 transition">
+                    <div class="text-3xl mb-3">🎨</div>
+                    <h3 class="text-sm font-bold mb-1">Freepik</h3>
+                    <p class="text-xs text-gray-400">Design Assets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Tools Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-5xl font-bold mb-4">Professional Tools We Use</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Industry-standard software for premium quality
+                    results</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
+                <div class="glass rounded-2xl p-8 text-center scroll-reveal hover:border-orange-400/50 transition">
+                    <div class="text-5xl mb-4">🎬</div>
+                    <h3 class="text-xl font-bold">Premiere Pro</h3>
+                </div>
+
+                <div class="glass rounded-2xl p-8 text-center scroll-reveal hover:border-orange-400/50 transition">
+                    <div class="text-5xl mb-4">✂️</div>
+                    <h3 class="text-xl font-bold">CapCut</h3>
+                </div>
+
+                <div class="glass rounded-2xl p-8 text-center scroll-reveal hover:border-orange-400/50 transition">
+                    <div class="text-5xl mb-4">🎞️</div>
+                    <h3 class="text-xl font-bold">Final Cut</h3>
+                </div>
+
+                <div class="glass rounded-2xl p-8 text-center scroll-reveal hover:border-orange-400/50 transition">
+                    <div class="text-5xl mb-4">✨</div>
+                    <h3 class="text-xl font-bold">After Effects</h3>
+                </div>
+
+                <div class="glass rounded-2xl p-8 text-center scroll-reveal hover:border-orange-400/50 transition">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold">Illustrator</h3>
+                </div>
+
+                <div class="glass rounded-2xl p-8 text-center scroll-reveal hover:border-orange-400/50 transition">
+                    <div class="text-5xl mb-4">🖼️</div>
+                    <h3 class="text-xl font-bold">Photoshop</h3>
+                </div>
+
+                <div class="glass rounded-2xl p-8 text-center scroll-reveal hover:border-orange-400/50 transition">
+                    <div class="text-5xl mb-4">🎙️</div>
+                    <h3 class="text-xl font-bold">Audition</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsored By & Clients Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-5xl font-bold mb-4">Trusted Partners</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Proudly sponsored by and working with industry
+                    leaders</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Sponsors -->
+                <div class="scroll-reveal">
+                    <h3 class="text-2xl font-bold mb-8 text-center">Sponsored By</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass rounded-2xl p-8 text-center hover:border-cyan-400/50 transition">
+                            <div class="text-4xl mb-3">🌱</div>
+                            <h4 class="font-bold">Forever Green</h4>
+                        </div>
+                        <div class="glass rounded-2xl p-8 text-center hover:border-cyan-400/50 transition">
+                            <div class="text-4xl mb-3">📰</div>
+                            <h4 class="font-bold">The Journal</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Client Logos -->
+                <div class="scroll-reveal">
+                    <h3 class="text-2xl font-bold mb-8 text-center">Client Showcase</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass rounded-2xl p-8 text-center hover:border-cyan-400/50 transition">
+                            <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg mx-auto mb-3">
+                            </div>
+                            <p class="text-sm text-gray-300">Premium Client</p>
+                        </div>
+                        <div class="glass rounded-2xl p-8 text-center hover:border-cyan-400/50 transition">
+                            <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg mx-auto mb-3">
+                            </div>
+                            <p class="text-sm text-gray-300">Partner Brand</p>
+                        </div>
+                        <div class="glass rounded-2xl p-8 text-center hover:border-cyan-400/50 transition">
+                            <div
+                                class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg mx-auto mb-3">
+                            </div>
+                            <p class="text-sm text-gray-300">Media Partner</p>
+                        </div>
+                        <div class="glass rounded-2xl p-8 text-center hover:border-cyan-400/50 transition">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg mx-auto mb-3">
+                            </div>
+                            <p class="text-sm text-gray-300">Featured Client</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500 rounded-full filter blur-3xl opacity-20"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-orange-500 rounded-full filter blur-3xl opacity-20"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 scroll-reveal">
+            <h2 class="text-4xl sm:text-5xl font-bold mb-6">Ready to Create Something Amazing?</h2>
+            <p class="text-gray-400 text-xl mb-10">Let's transform your ideas into compelling visual stories that
+                captivate your audience.</p>
+            <a href="contact/" class="btn-primary px-10 py-4 rounded-lg text-lg font-semibold inline-block">
+                Start Your Project Today
+            </a>
+        </div>
+    </section>
+
+
+
+    <script>
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
